@@ -109,3 +109,9 @@ export default async function ExternalAboutPage() {
     </main>
   );
 }
+
+
+export const metadata = {
+  title: "About",
+  description: "Get to know all about HMM ITB",
+};

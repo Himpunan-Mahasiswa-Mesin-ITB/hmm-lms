@@ -384,3 +384,9 @@ export default async function ExternalLandingPage() {
     </main>
   );
 }
+
+
+export const metadata = {
+  title: "Beranda",
+  description: "Home Page of HMM ITB Official Website",
+};

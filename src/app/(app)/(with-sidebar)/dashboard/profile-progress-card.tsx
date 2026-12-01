@@ -181,7 +181,7 @@ export function ProfileProgressCard({ profileProgress, refetch }: ProfileProgres
             <Badge variant="outline" className="text-xs">
               {overallProgress}% complete
             </Badge>
-          </div>
+          </div>sdkhvdsiklhvdsikhvdsikhvdsikl
         </div>
         <div className="space-y-2">
           <div className="flex items-center justify-between text-sm">
