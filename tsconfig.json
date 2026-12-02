@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    /* Base Options: */
+    /* base options: */
     "esModuleInterop": true,
     "skipLibCheck": true,
     "target": "ESNext",
@@ -9,12 +9,17 @@
     "moduleDetection": "force",
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
-    /* Strictness */
+    /* strictness */
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "checkJs": true,
-    /* Bundled projects */
-    "lib": ["DOM", "DOM.Iterable", "ES2022", "ESNext"],
+    /* bundled projects */
+    "lib": [
+      "DOM",
+      "DOM.Iterable",
+      "ES2022",
+      "ESNext"
+    ],
     "noEmit": true,
     "module": "esnext",
     "moduleResolution": "bundler",
@@ -25,22 +30,23 @@
       }
     ],
     "incremental": true,
-    /* Path Aliases */
+    /* path aliases */
     "paths": {
-      "~/*": ["./src/*"],
-      "@payload-config": ["./src/payload.config.ts"]
+      "~/*": [
+        "./src/*"
+      ],
+      "@payload-config": [
+        "./src/payload.config.ts"
+      ]
     }
   },
   "include": [
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    ".next/types/**/*.ts",
     "types/next-auth.d.ts",
     "next.config.ts",
     "prisma/seeds/main.ts",
-    ".next/dev/types/**/*.ts",
-    ".next/dev/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
@@ -48,6 +54,9 @@
     "public/workbox-*.js",
     "public/worker-*.js",
     "scripts/**/*",
-    "worker/index.js"
+    "worker/index.js",
+    ".next/dev/types/**/*.ts",
+    ".next/dev/dev/types/**/*.ts",
+    ".next/types/**/*.ts",
   ]
 }
