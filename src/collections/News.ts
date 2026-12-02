@@ -21,6 +21,12 @@ import { Code } from '../payload/blocks/Code/config';
 import { MediaBlock } from '../payload/blocks/MediaBlock/config';
 import { generatePreviewPath } from '../payload/utilities/generatePreviewPath';
 import { populateAuthors } from './hooks/populateAuthors';
+import { createRevalidateHooks } from '~/payload/hooks/revalidateCollections';
+
+const { afterChange, afterDelete } = createRevalidateHooks((doc) => [
+  '/news',
+  ...(doc.slug ? [`/news/${doc.slug}`] : []),
+]);
 
 export const News: CollectionConfig<'news'> = {
   slug: 'news',
@@ -230,6 +236,8 @@ export const News: CollectionConfig<'news'> = {
   ],
   hooks: {
     afterRead: [populateAuthors],
+    afterChange: [...afterChange],
+    afterDelete: [...afterDelete],
   },
   versions: {
     drafts: {

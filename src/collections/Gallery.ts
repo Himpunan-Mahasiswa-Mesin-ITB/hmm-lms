@@ -1,6 +1,12 @@
 import type { CollectionConfig } from 'payload';
 
 import { populateAuthors } from './hooks/populateAuthors';
+import { createRevalidateHooks } from '~/payload/hooks/revalidateCollections';
+
+const { afterChange, afterDelete } = createRevalidateHooks((doc) => [
+  '/gallery',
+]);
+
 
 export const ExternalGallery: CollectionConfig<'gallery'> = {
   slug: 'gallery',
@@ -191,6 +197,8 @@ export const ExternalGallery: CollectionConfig<'gallery'> = {
   ],
   hooks: {
     afterRead: [populateAuthors],
+    afterChange: [...afterChange],
+    afterDelete: [...afterDelete],
   },
   versions: {
     drafts: {
