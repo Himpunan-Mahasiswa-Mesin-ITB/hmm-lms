@@ -196,7 +196,20 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   const decodedSlug = decodeURIComponent(slug);
   const achievement = await queryAchievementBySlug({ slug: decodedSlug });
 
-  return generateMeta({ doc: achievement });
+  const meta = await generateMeta({ doc: achievement });
+  const baseTitle = (achievement?.meta?.title ?? achievement?.title ?? 'Achievements').replace(
+    /\s*\|\s*HMM (ITB|LMS)\s*$/i,
+    '',
+  );
+  const title = `${baseTitle} | Achievements`;
+
+  return {
+    ...meta,
+    openGraph: meta.openGraph
+      ? { ...meta.openGraph, title }
+      : meta.openGraph,
+    title: { absolute: title },
+  };
 }
 
 const queryAchievementBySlug = cache(async ({ slug }: { slug: string }) => {

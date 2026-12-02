@@ -16,7 +16,7 @@ import type { News, Event, Achievement } from '~/payload-types';
 // import { searchFields } from '~/payload/search/fieldOverrides';
 
 const generateTitle: GenerateTitle<News | Event | Achievement> = ({ doc }) =>
-  doc?.title ? `${doc.title} | HMM ITB` : 'HMM ITB';
+  doc?.title ? `${doc.title} | Content Pillar` : 'Content Pillar HMM ITB';
 
 const generateURL: GenerateURL<News | Event | Achievement> = ({ doc }) => {
   const url = getServerSideURL();

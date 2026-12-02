@@ -166,7 +166,20 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   const decodedSlug = decodeURIComponent(slug);
   const eventItem = await queryEventBySlug({ slug: decodedSlug });
 
-  return generateMeta({ doc: eventItem });
+  const meta = await generateMeta({ doc: eventItem });
+  const baseTitle = (eventItem?.meta?.title ?? eventItem?.title ?? 'Events').replace(
+    /\s*\|\s*HMM (ITB|LMS)\s*$/i,
+    '',
+  );
+  const title = `${baseTitle} | Events`;
+
+  return {
+    ...meta,
+    openGraph: meta.openGraph
+      ? { ...meta.openGraph, title }
+      : meta.openGraph,
+    title: { absolute: title },
+  };
 }
 
 const queryEventBySlug = cache(async ({ slug }: { slug: string }) => {

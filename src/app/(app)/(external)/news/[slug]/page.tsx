@@ -150,7 +150,20 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   const decodedSlug = decodeURIComponent(slug);
   const newsItem = await queryNewsBySlug({ slug: decodedSlug });
 
-  return generateMeta({ doc: newsItem });
+  const meta = await generateMeta({ doc: newsItem });
+  const baseTitle = (newsItem?.meta?.title ?? newsItem?.title ?? 'News').replace(
+    /\s*\|\s*HMM (ITB|LMS)\s*$/i,
+    '',
+  );
+  const title = `${baseTitle} | News`;
+
+  return {
+    ...meta,
+    openGraph: meta.openGraph
+      ? { ...meta.openGraph, title }
+      : meta.openGraph,
+    title: { absolute: title },
+  };
 }
 
 const queryNewsBySlug = cache(async ({ slug }: { slug: string }) => {
