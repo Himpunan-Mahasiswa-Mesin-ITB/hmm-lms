@@ -1,10 +1,10 @@
 import Link from "next/link";
 
-import { api } from "~/trpc/server";
+import { getActiveContact } from "~/lib/external-content";
 
 async function getExternalContact() {
   try {
-    const data = await api.payload.getExternalContact();
+    const data = await getActiveContact();
     return data;
   } catch (error) {
     console.error('Error fetching external contact:', error);

@@ -4,16 +4,13 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { api } from '~/trpc/server';
+import { getExternalAchievements } from '~/lib/external-content';
 
 import PageClient from './page.client';
 
-// export const dynamic = 'force-static';
-// export const revalidate = 600;
-
 async function getAchievements() {
   try {
-    const data = await api.payload.getAchievements();
+    const data = await getExternalAchievements();
     return data.docs || [];
   } catch (error) {
     console.error('Error fetching achievements:', error);
@@ -63,8 +60,8 @@ export default async function AchievementsPage() {
               {achievements.map((achievement) => {
                 const imageUrl =
                   achievement.featuredImage &&
-                    typeof achievement.featuredImage === 'object' &&
-                    achievement.featuredImage.url
+                  typeof achievement.featuredImage === 'object' &&
+                  achievement.featuredImage.url
                     ? achievement.featuredImage.url
                     : null;
                 const tags = Array.isArray(achievement.tags) ? achievement.tags : [];
@@ -132,7 +129,6 @@ export default async function AchievementsPage() {
           )}
         </div>
       </section>
-
     </main>
   );
 }

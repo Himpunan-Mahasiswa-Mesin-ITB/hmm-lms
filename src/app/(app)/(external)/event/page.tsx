@@ -4,16 +4,13 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { api } from '~/trpc/server';
+import { getExternalEvents } from '~/lib/external-content';
 
 import PageClient from './page.client';
 
-// export const dynamic = 'force-static';
-// export const revalidate = 600;
-
 async function getEvents() {
   try {
-    const data = await api.payload.getEvents();
+    const data = await getExternalEvents();
     return data.docs || [];
   } catch (error) {
     console.error('Error fetching events:', error);
@@ -55,8 +52,8 @@ export default async function EventsPage() {
               {events.map((event) => {
                 const imageUrl =
                   event.featuredImage &&
-                    typeof event.featuredImage === 'object' &&
-                    event.featuredImage.url
+                  typeof event.featuredImage === 'object' &&
+                  event.featuredImage.url
                     ? event.featuredImage.url
                     : null;
                 const tags = Array.isArray(event.tags) ? event.tags : [];
@@ -84,13 +81,9 @@ export default async function EventsPage() {
                           {event.category}
                         </span>
                       )}
-                      <h3 className="hmm-type-subsection line-clamp-2 text-white">
-                        {event.title}
-                      </h3>
+                      <h3 className="hmm-type-subsection line-clamp-2 text-white">{event.title}</h3>
                       {event.excerpt && (
-                        <p className="hmm-type-prose line-clamp-3 text-white/75">
-                          {event.excerpt}
-                        </p>
+                        <p className="hmm-type-prose line-clamp-3 text-white/75">{event.excerpt}</p>
                       )}
                       <div className="flex flex-col gap-1.5">
                         {event.eventDate && (
@@ -133,7 +126,6 @@ export default async function EventsPage() {
           )}
         </div>
       </section>
-
     </main>
   );
 }

@@ -100,7 +100,7 @@ export async function getActiveOrganogram() {
     sort: 'order',
   });
 
-  const sortedDocs = result.docs.sort((a: any, b: any) => {
+  const sortedDocs = result.docs.sort((a, b) => {
     if (a.isPrince && !b.isPrince) return -1;
     if (!a.isPrince && b.isPrince) return 1;
     return (a.order || 0) - (b.order || 0);
@@ -150,6 +150,69 @@ export async function getActiveContact() {
     limit: 1,
   });
   return result.docs[0] || null;
+}
+
+export async function getExternalAchievements() {
+  const payload = await getPayload({ config });
+
+  const achievements = await payload.find({
+    collection: 'achievements',
+    where: {
+      status: {
+        equals: 'published',
+      },
+    },
+    sort: '-achievementDate',
+  });
+
+  return achievements;
+}
+
+export async function getExternalEvents() {
+  const payload = await getPayload({ config });
+
+  const events = await payload.find({
+    collection: 'events',
+    where: {
+      status: {
+        equals: 'published',
+      },
+    },
+    sort: 'eventDate',
+  });
+
+  return events;
+}
+
+export async function getExternalGallery() {
+  const payload = await getPayload({ config });
+
+  const gallery = await payload.find({
+    collection: 'gallery',
+    where: {
+      status: {
+        equals: 'published',
+      },
+    },
+    sort: '-publishedAt',
+  });
+
+  return gallery;
+}
+
+export async function getExternalNews() {
+  const payload = await getPayload({ config });
+  const news = await payload.find({
+    collection: 'news',
+    where: {
+      status: {
+        equals: 'published',
+      },
+    },
+    sort: '-publishedAt',
+  });
+
+  return news;
 }
 
 export async function getExternalImageByKey(key: string) {

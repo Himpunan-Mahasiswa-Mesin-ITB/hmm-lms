@@ -14,6 +14,9 @@ import { ExternalReveal } from './external-reveal';
 import { ExternalSolidarityCta } from './external-solidarity-cta';
 // import { ExternalWordmarkRail } from './external-wordmark-rail';
 
+export const dynamic = 'force-static';
+export const revalidate = 600;
+
 function resolveMediaUrl(media: any): string | null {
   if (!media) return null;
   if (typeof media === 'string') return media;
@@ -29,18 +32,18 @@ export default async function ExternalLandingPage() {
   const pillars = await getActivePillars();
   const spotlight = await getActiveSpotlight();
   const heroImage = await getExternalImageByKey('hero');
-  const studyImage = pillars[0]?.image && typeof pillars[0].image === 'object' &&
-    pillars[0].image.url
-    ? pillars[0].image.url
-    : null;
-  const societyImage = pillars[1]?.image && typeof pillars[1].image === 'object' &&
-    pillars[1].image.url
-    ? pillars[1].image.url
-    : null;
-  const solidarityImage = pillars[2]?.image && typeof pillars[2].image === 'object' &&
-    pillars[2].image.url
-    ? pillars[2].image.url
-    : null;
+  const studyImage =
+    pillars[0]?.image && typeof pillars[0].image === 'object' && pillars[0].image.url
+      ? pillars[0].image.url
+      : null;
+  const societyImage =
+    pillars[1]?.image && typeof pillars[1].image === 'object' && pillars[1].image.url
+      ? pillars[1].image.url
+      : null;
+  const solidarityImage =
+    pillars[2]?.image && typeof pillars[2].image === 'object' && pillars[2].image.url
+      ? pillars[2].image.url
+      : null;
   const heritageImage = await getExternalImageByKey('heritage');
   const ctaImage = await getExternalImageByKey('cta');
 
@@ -125,11 +128,7 @@ export default async function ExternalLandingPage() {
               Sorotan visual
             </a>
             <div className="flex min-h-11 w-full items-stretch gap-3 sm:min-h-0 sm:w-auto sm:min-w-[12rem]">
-              <div
-                className="hmm-tiga-pilar-stripes hmm-tiga-pilar-stripes--sm shrink-0"
-                role="img"
-                aria-label="Tiga pilar: Study, Society, Solidarity (tiga garis putih)"
-              >
+              <div className="hmm-tiga-pilar-stripes hmm-tiga-pilar-stripes--sm shrink-0">
                 <span className="hmm-tiga-pilar-stripes__bar" />
                 <span className="hmm-tiga-pilar-stripes__bar" />
                 <span className="hmm-tiga-pilar-stripes__bar" />
@@ -380,13 +379,11 @@ export default async function ExternalLandingPage() {
           <ExternalSolidarityCta />
         </div>
       </section>
-
     </main>
   );
 }
 
-
 export const metadata = {
-  title: "Beranda",
-  description: "Home Page of HMM ITB Official Website",
+  title: 'Beranda',
+  description: 'Home Page of HMM ITB Official Website',
 };

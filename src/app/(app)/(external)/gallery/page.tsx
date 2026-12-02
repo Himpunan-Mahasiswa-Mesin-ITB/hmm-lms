@@ -3,16 +3,13 @@ import { Calendar, ExternalLink, Tag } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 
-import { api } from '~/trpc/server';
+import { getExternalGallery } from '~/lib/external-content';
 
 import PageClient from './page.client';
 
-// export const dynamic = 'force-static';
-// export const revalidate = 600;
-
 async function getGallery() {
   try {
-    const data = await api.payload.getExternalGallery();
+    const data = await getExternalGallery();
     return data.docs || [];
   } catch (error) {
     console.error('Error fetching gallery:', error);
@@ -54,8 +51,8 @@ export default async function GalleryPage() {
               {gallery.map((galleryItem) => {
                 const imageUrl =
                   galleryItem.albumImage &&
-                    typeof galleryItem.albumImage === 'object' &&
-                    galleryItem.albumImage.url
+                  typeof galleryItem.albumImage === 'object' &&
+                  galleryItem.albumImage.url
                     ? galleryItem.albumImage.url
                     : null;
                 const tags = Array.isArray(galleryItem.tags) ? galleryItem.tags : [];
@@ -131,7 +128,6 @@ export default async function GalleryPage() {
           )}
         </div>
       </section>
-
     </main>
   );
 }

@@ -4,16 +4,13 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { api } from '~/trpc/server';
+import { getExternalNews } from '~/lib/external-content';
 
 import PageClient from './page.client';
 
-// export const dynamic = 'force-static';
-// export const revalidate = 600;
-
 async function getNews() {
   try {
-    const data = await api.payload.getNews();
+    const data = await getExternalNews();
     return data.docs || [];
   } catch (error) {
     console.error('Error fetching news:', error);
@@ -54,8 +51,8 @@ export default async function NewsPage() {
               {news.map((newsItem) => {
                 const imageUrl =
                   newsItem.featuredImage &&
-                    typeof newsItem.featuredImage === 'object' &&
-                    newsItem.featuredImage.url
+                  typeof newsItem.featuredImage === 'object' &&
+                  newsItem.featuredImage.url
                     ? newsItem.featuredImage.url
                     : null;
                 const tags = Array.isArray(newsItem.tags) ? newsItem.tags : [];
@@ -113,7 +110,6 @@ export default async function NewsPage() {
           )}
         </div>
       </section>
-
     </main>
   );
 }
