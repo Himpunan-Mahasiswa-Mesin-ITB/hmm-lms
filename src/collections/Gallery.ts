@@ -3,7 +3,7 @@ import type { CollectionConfig } from 'payload';
 import { populateAuthors } from './hooks/populateAuthors';
 import { createRevalidateHooks } from '~/payload/hooks/revalidateCollections';
 
-const { afterChange, afterDelete } = createRevalidateHooks((doc) => [
+const { afterChange, afterDelete } = createRevalidateHooks(() => [
   '/gallery',
 ]);
 

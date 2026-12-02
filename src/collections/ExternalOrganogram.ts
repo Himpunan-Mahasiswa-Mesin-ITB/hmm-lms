@@ -2,6 +2,11 @@ import type { CollectionConfig } from 'payload';
 
 import { authenticated } from '../access/authenticated';
 import { authenticatedOrPublished } from '../access/authenticatedOrPublished';
+import { createRevalidateHooks } from '~/payload/hooks/revalidateCollections';
+
+const { afterChange, afterDelete } = createRevalidateHooks(() => [
+  '/about',
+]);
 
 export const ExternalOrganogram: CollectionConfig<'external-organogram'> = {
   slug: 'external-organogram',
@@ -176,6 +181,10 @@ export const ExternalOrganogram: CollectionConfig<'external-organogram'> = {
       },
     },
   ],
+  hooks: {
+    afterChange: [...afterChange],
+    afterDelete: [...afterDelete],
+  },
   versions: {
     drafts: {
       autosave: {

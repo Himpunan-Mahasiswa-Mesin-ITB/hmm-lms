@@ -2,6 +2,11 @@ import type { CollectionConfig } from 'payload';
 
 import { authenticated } from '../access/authenticated';
 import { authenticatedOrPublished } from '../access/authenticatedOrPublished';
+import { createRevalidateHooks } from '~/payload/hooks/revalidateCollections';
+
+const { afterChange, afterDelete } = createRevalidateHooks(() => [
+  '/',
+]);
 
 export const ExternalImage: CollectionConfig<'external-image'> = {
   slug: 'external-image',
@@ -52,6 +57,10 @@ export const ExternalImage: CollectionConfig<'external-image'> = {
       },
     },
   ],
+  hooks: {
+    afterChange: [...afterChange],
+    afterDelete: [...afterDelete],
+  },
   versions: {
     drafts: {
       autosave: {

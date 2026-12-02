@@ -2,6 +2,12 @@ import type { CollectionConfig } from 'payload';
 
 import { authenticated } from '../access/authenticated';
 import { authenticatedOrPublished } from '../access/authenticatedOrPublished';
+import { createRevalidateHooks } from '~/payload/hooks/revalidateCollections';
+
+const { afterChange, afterDelete } = createRevalidateHooks(() => [
+  '/',
+]);
+
 
 export const ExternalPillar: CollectionConfig<'external-pillar'> = {
   slug: 'external-pillar',
@@ -87,6 +93,10 @@ export const ExternalPillar: CollectionConfig<'external-pillar'> = {
       },
     },
   ],
+  hooks: {
+    afterChange: [...afterChange],
+    afterDelete: [...afterDelete],
+  },
   versions: {
     drafts: {
       autosave: {

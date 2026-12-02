@@ -2,7 +2,11 @@ import type { CollectionConfig } from 'payload';
 
 import { authenticated } from '../access/authenticated';
 import { authenticatedOrPublished } from '../access/authenticatedOrPublished';
+import { createRevalidateHooks } from '~/payload/hooks/revalidateCollections';
 
+const { afterChange, afterDelete } = createRevalidateHooks(() => [
+  '/',
+]);
 export const ExternalHeritageTimeline: CollectionConfig<'external-heritage-timeline'> = {
   slug: 'external-heritage-timeline',
   access: {
@@ -59,6 +63,10 @@ export const ExternalHeritageTimeline: CollectionConfig<'external-heritage-timel
       },
     },
   ],
+  hooks: {
+    afterChange: [...afterChange],
+    afterDelete: [...afterDelete],
+  },
   versions: {
     drafts: {
       autosave: {
