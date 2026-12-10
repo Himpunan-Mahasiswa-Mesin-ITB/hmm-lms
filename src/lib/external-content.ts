@@ -54,7 +54,7 @@ export async function getActiveEditorialSpots() {
       },
     },
     sort: 'id',
-    limit: 9999,
+    limit: 0,
   });
   return result.docs;
 }
@@ -96,7 +96,7 @@ export async function getActiveOrganogram() {
         equals: true,
       },
     },
-    limit: 9999,
+    limit: 0,
     sort: 'order',
   });
 
@@ -119,7 +119,7 @@ export async function getActiveHeritageTimeline() {
       },
     },
     sort: 'order',
-    limit: 9999,
+    limit: 0,
   });
   return result.docs;
 }
@@ -134,6 +134,7 @@ export async function getActivePillars() {
       },
     },
     sort: 'order',
+    limit: 0,
   });
   return result.docs;
 }
@@ -163,6 +164,7 @@ export async function getExternalAchievements() {
       },
     },
     sort: '-achievementDate',
+    limit: 0,
   });
 
   return achievements;
@@ -179,6 +181,7 @@ export async function getExternalEvents() {
       },
     },
     sort: 'eventDate',
+    limit: 0,
   });
 
   return events;
@@ -195,6 +198,7 @@ export async function getExternalGallery() {
       },
     },
     sort: '-publishedAt',
+    limit: 0,
   });
 
   return gallery;
@@ -210,6 +214,7 @@ export async function getExternalNews() {
       },
     },
     sort: '-publishedAt',
+    limit: 0,
   });
 
   return news;
@@ -247,7 +252,7 @@ export async function getAllExternalImages() {
         equals: true,
       },
     },
-    limit: 9999,
+    limit: 0,
   });
   return result.docs;
 }
@@ -262,7 +267,7 @@ export async function getActiveLogoMeanings() {
       },
     },
     sort: 'order',
-    limit: 9999,
+    limit: 0,
   });
   return result.docs;
 }

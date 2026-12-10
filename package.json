@@ -181,15 +181,14 @@
     "web-pack": "^1.0.0"
   },
   "simple-git-hooks": {
-    "pre-commit": "npx lint-staged"
+    "pre-commit": "pnpm exec lint-staged"
   },
   "lint-staged": {
-    "*.{ts,tsx,js,jsx}": [
-      ""
+    "*.{js,jsx,ts,tsx,mjs,cjs}": [
+      "oxlint --fix",
+      "oxfmt --no-error-on-unmatched-pattern"
     ],
-    "*.{ts,tsx,js,jsx,md,mdx,json,yml,yaml}": [
-      ""
-    ]
+    "*.{json,md,mdx,css,yml,yaml}": "oxfmt --no-error-on-unmatched-pattern"
   },
   "ct3aMetadata": {
     "initVersion": "7.39.3"
