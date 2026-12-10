@@ -47,6 +47,8 @@
     "types/next-auth.d.ts",
     "next.config.ts",
     "prisma/seeds/main.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
@@ -57,6 +59,6 @@
     "worker/index.js",
     ".next/dev/types/**/*.ts",
     ".next/dev/dev/types/**/*.ts",
-    ".next/types/**/*.ts",
+    ".next/types/**/*.ts"
   ]
 }

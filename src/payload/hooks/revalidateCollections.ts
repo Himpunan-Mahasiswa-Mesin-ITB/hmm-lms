@@ -1,5 +1,16 @@
-import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload';
+import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, Payload } from 'payload';
 import { revalidatePath } from 'next/cache';
+
+function safeRevalidatePath(path: string, payload: Payload, type?: "page" | "layout") {
+  try {
+    revalidatePath(path, type);
+  } catch (err) {
+    // ignore when triggered during RSC render
+    payload.logger.debug(
+      `Skipped revalidatePath("${path}"): ${err instanceof Error ? err.message : String(err)}`,
+    );
+  }
+}
 
 type PathResolver = (doc: Record<string, any>) => string[];
 
@@ -24,7 +35,7 @@ export function createRevalidateHooks(getPaths: PathResolver): {
       const paths = getPaths(doc);
       for (const path of paths) {
         payload.logger.info(`Revalidating ${collection.slug} at: ${path}`);
-        revalidatePath(path);
+        safeRevalidatePath(path, payload);
       }
     }
 
@@ -36,7 +47,7 @@ export function createRevalidateHooks(getPaths: PathResolver): {
       for (const oldPath of oldPaths) {
         if (!currentPaths.includes(oldPath)) {
           payload.logger.info(`Revalidating old ${collection.slug} path: ${oldPath}`);
-          revalidatePath(oldPath);
+          safeRevalidatePath(oldPath, payload);
         }
       }
     }
@@ -53,7 +64,7 @@ export function createRevalidateHooks(getPaths: PathResolver): {
 
     for (const path of getPaths(doc)) {
       payload.logger.info(`Revalidating deleted ${collection.slug} at: ${path}`);
-      revalidatePath(path);
+      safeRevalidatePath(path, payload);
     }
 
     return doc;
