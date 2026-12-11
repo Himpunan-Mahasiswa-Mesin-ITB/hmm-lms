@@ -2,35 +2,34 @@ import Image from 'next/image';
 
 import {
   getActiveManifesto,
-  getActiveEditorialSpots,
   getActiveHeritageTimeline,
   getActivePillars,
+  getExternalAchievements,
+  getExternalGallery,
   getExternalImageByKey,
-  getActiveSpotlight,
+  getExternalNews,
 } from '~/lib/external-content';
+import type { Media } from '~/payload-types';
 
-import { ExternalEditorialGrid } from './external-editorial-grid';
+import { ExternalHighlightsCarousel } from './external-highlights-carousel';
 import { ExternalReveal } from './external-reveal';
 import { ExternalSolidarityCta } from './external-solidarity-cta';
-// import { ExternalWordmarkRail } from './external-wordmark-rail';
 
 export const dynamic = 'force-static';
 export const revalidate = 600;
 
-function resolveMediaUrl(media: any): string | null {
+function resolveMediaUrl(media: Media | string | number | null | undefined): string | null {
   if (!media) return null;
   if (typeof media === 'string') return media;
+  if (typeof media === 'number') return media.toString();
   if (media.url) return media.url;
-  if (media.sizes?.url) return media.sizes.url;
   return null;
 }
 
 export default async function ExternalLandingPage() {
   const manifesto = await getActiveManifesto();
-  const editorialSpots = await getActiveEditorialSpots();
   const heritageTimeline = await getActiveHeritageTimeline();
   const pillars = await getActivePillars();
-  const spotlight = await getActiveSpotlight();
   const heroImage = await getExternalImageByKey('hero');
   const studyImage =
     pillars[0]?.image && typeof pillars[0].image === 'object' && pillars[0].image.url
@@ -44,8 +43,13 @@ export default async function ExternalLandingPage() {
     pillars[2]?.image && typeof pillars[2].image === 'object' && pillars[2].image.url
       ? pillars[2].image.url
       : null;
-  const heritageImage = await getExternalImageByKey('heritage');
-  const ctaImage = await getExternalImageByKey('cta');
+  const [heritageImage, ctaImage, achievementsRes, newsRes, galleryRes] = await Promise.all([
+    getExternalImageByKey('heritage'),
+    getExternalImageByKey('cta'),
+    getExternalAchievements(),
+    getExternalNews(),
+    getExternalGallery(),
+  ]);
 
   const im = {
     hero: resolveMediaUrl(heroImage?.image),
@@ -53,11 +57,6 @@ export default async function ExternalLandingPage() {
     cta: resolveMediaUrl(ctaImage?.image),
     logoKabinet: resolveMediaUrl(manifesto?.logoKabinet),
   };
-
-  const editorialResolved = editorialSpots.map((s: any) => ({
-    ...s,
-    imageUrl: resolveMediaUrl(s.image),
-  }));
 
   return (
     <main className="hmm-sans text-[var(--color-hmm-navy)]">
@@ -159,9 +158,26 @@ export default async function ExternalLandingPage() {
         </div>
       </section>
 
-      {/* <ExternalWordmarkRail /> */}
+      <ExternalHighlightsCarousel
+        gallery={galleryRes.docs}
+        heading="Terbaru"
+        title="Lensa HMM"
+        description="Koleksi foto dan video dari berbagai kegiatan HMM."
+      />
 
-      <ExternalEditorialGrid spotlight={spotlight} spots={editorialResolved} />
+      <ExternalHighlightsCarousel
+        achievements={achievementsRes.docs}
+        heading="Terbaru"
+        title="Prestasi HMM"
+        description="Capaian dan penghargaan yang diraih oleh anggota HMM."
+      />
+
+      <ExternalHighlightsCarousel
+        news={newsRes.docs}
+        heading="Terbaru"
+        title="Berita HMM"
+        description="Update terkini tentang kegiatan dan suara HMM."
+      />
 
       <div className="hmm-chapter-transition-editorial" aria-hidden />
 

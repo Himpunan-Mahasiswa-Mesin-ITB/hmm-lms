@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { draftMode } from 'next/headers';
 import Image from 'next/image';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { getPayload } from 'payload';
 import { cache } from 'react';
 
@@ -13,7 +14,6 @@ import RichText from '~/payload/components/RichText';
 import { generateMeta } from '~/payload/utilities/generateMeta';
 
 import PageClient from './page.client';
-import { redirect } from 'next/navigation';
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise });
@@ -30,7 +30,12 @@ export async function generateStaticParams() {
     select: { slug: true },
   });
 
-  return achievements.docs.filter((doc): doc is typeof doc & { slug: string } => typeof doc.slug === "string" && doc.slug.length > 0).map(({ slug }) => ({ slug }));
+  return achievements.docs
+    .filter(
+      (doc): doc is typeof doc & { slug: string } =>
+        typeof doc.slug === 'string' && doc.slug.length > 0,
+    )
+    .map(({ slug }) => ({ slug }));
 }
 
 const awardLevelLabels: Record<string, string> = {
@@ -60,8 +65,8 @@ export default async function Achievement({ params: paramsPromise }: Args) {
 
   const authors = Array.isArray(achievement.authors)
     ? achievement.authors
-      .map((a) => (typeof a === 'object' ? a : null))
-      .filter((a): a is NonNullable<typeof a> => a !== null)
+        .map((a) => (typeof a === 'object' ? a : null))
+        .filter((a): a is NonNullable<typeof a> => a !== null)
     : [];
 
   const awardLabel =
@@ -112,9 +117,7 @@ export default async function Achievement({ params: paramsPromise }: Args) {
                 <Trophy className="h-3 w-3" />
                 {awardLabel}
               </span>
-              <h1 className="hmm-type-section mt-3 text-balance text-white">
-                {achievement.title}
-              </h1>
+              <h1 className="hmm-type-section mt-3 text-balance text-white">{achievement.title}</h1>
               <div className="hmm-sans mt-4 flex flex-wrap items-center gap-4 text-sm text-white/75">
                 {achievement.achievementDate && (
                   <span className="inline-flex items-center gap-2">
@@ -163,17 +166,10 @@ export default async function Achievement({ params: paramsPromise }: Args) {
                   </h3>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {teamMembers.map((member, index) => (
-                      <div
-                        key={index}
-                        className="rounded-lg border border-white/12 bg-white/3 p-3"
-                      >
-                        <p className="hmm-sans font-semibold text-white">
-                          {member.memberName}
-                        </p>
+                      <div key={index} className="rounded-lg border border-white/12 bg-white/3 p-3">
+                        <p className="hmm-sans font-semibold text-white">{member.memberName}</p>
                         {member.nim && (
-                          <p className="hmm-sans text-sm text-white/60">
-                            NIM: {member.nim}
-                          </p>
+                          <p className="hmm-sans text-sm text-white/60">NIM: {member.nim}</p>
                         )}
                       </div>
                     ))}
@@ -181,11 +177,10 @@ export default async function Achievement({ params: paramsPromise }: Args) {
                 </div>
               )}
 
-              <RichText data={achievement.content} />
+              <RichText data={achievement.content} enableProse={true} />
             </div>
           </section>
         </article>
-
       </main>
     </>
   );
@@ -205,9 +200,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
 
   return {
     ...meta,
-    openGraph: meta.openGraph
-      ? { ...meta.openGraph, title }
-      : meta.openGraph,
+    openGraph: meta.openGraph ? { ...meta.openGraph, title } : meta.openGraph,
     title: { absolute: title },
   };
 }

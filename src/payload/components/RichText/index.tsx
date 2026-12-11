@@ -31,15 +31,15 @@ const internalDocToHref = ({ linkNode }: { linkNode: SerializedLinkNode }) => {
   const slug = value.slug;
   switch (relationTo) {
     case 'posts':
-      return `/posts/${slug}`;
+      return `/posts/${slug as string}`;
     case 'news':
-      return `/news/${slug}`;
+      return `/news/${slug as string}`;
     case 'achievements':
-      return `/achievements/${slug}`;
+      return `/achievements/${slug as string}`;
     case 'events':
-      return `/event/${slug}`;
+      return `/event/${slug as string}`;
     default:
-      return `/${slug}`;
+      return `/${slug as string}`;
   }
 };
 
@@ -78,7 +78,7 @@ export default function RichText(props: Props) {
         {
           container: enableGutter,
           'max-w-none': !enableGutter,
-          'mx-auto prose md:prose-md dark:prose-invert': enableProse,
+          'mx-auto prose md:prose-md prose-invert': enableProse,
         },
         className,
       )}

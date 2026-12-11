@@ -8,6 +8,7 @@ import { usePathname } from 'next/navigation';
 // import { useEffect } from 'react';
 import { useState } from 'react';
 import { toast } from 'sonner';
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -41,7 +42,7 @@ export function HmmExternalNavbar() {
   const { data: session, status } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false)
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const handleSignOut = async () => {
     setIsSigningOut(true);
@@ -51,9 +52,7 @@ export function HmmExternalNavbar() {
     setIsSigningOut(false);
   };
 
-  const isContentPillarActive = CONTENT_PAGES.some(
-    (page) => pathname === page.href,
-  );
+  const isContentPillarActive = CONTENT_PAGES.some((page) => pathname === page.href);
 
   return (
     <header className="hmm-nav-sticky relative pt-[env(safe-area-inset-top,0px)]">
@@ -104,8 +103,7 @@ export function HmmExternalNavbar() {
                   </li>
                 );
               })}
-              <li
-              >
+              <li>
                 <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
                   <DropdownMenuTrigger asChild>
                     <button
@@ -118,26 +116,27 @@ export function HmmExternalNavbar() {
                       )}
                     >
                       <span>Content Pillar</span>
-                      <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${dropdownOpen && "rotate-180"}`} />
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-200 ${dropdownOpen && 'rotate-180'}`}
+                      />
                     </button>
                   </DropdownMenuTrigger>
 
                   <DropdownMenuContent
                     align="start"
-                    className="min-w-[160px] bg-[color-mix(in_srgb,var(--color-hmm-navy-deep)_42%,transparent)] backdrop-blur-[18px]"
+                    className="min-w-[160px] bg-[color-mix(in_srgb,var(--color-hmm-navy-deep)_42%,transparent)] backdrop-blur-[18px] border-gray-700"
                     onMouseEnter={() => setDropdownOpen(true)}
                     onMouseLeave={() => setDropdownOpen(false)}
                   >
                     {CONTENT_PAGES.map((page) => {
-                      const isActive = pathname === page.href;
+                      // const isActive = pathname === page.href;
                       return (
                         <DropdownMenuItem key={page.href} asChild>
                           <Link
                             href={page.href}
                             onClick={() => setDropdownOpen(false)}
                             className={cn(
-                              'w-full cursor-pointer text-xs font-semibold tracking-wider',
-                              isActive && 'font-bold text-[var(--color-hmm-yellow)]',
+                              'w-full cursor-pointer text-xs font-semibold tracking-wider text-[#ffffff]',
                             )}
                           >
                             {page.label}
@@ -174,13 +173,13 @@ export function HmmExternalNavbar() {
               {/* <span className="hidden text-sm font-medium text-white sm:block">
                 {session.user.name}
               </span> */}
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-hmm-yellow)] text-sm font-bold text-[var(--color-hmm-navy-deep)]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-hmm-yellow)] text-sm font-bold text-[var(--color-hmm-navy-deep)] ">
                 {getInitials(session.user.name)}
               </div>
               <button
                 onClick={handleSignOut}
                 disabled={isSigningOut}
-                className="hidden border rounded-lg p-2 text-xs font-semibold text-red-600/80 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50 sm:block"
+                className="hidden rounded-lg p-2 text-xs font-semibold text-red-600/80 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50 sm:block"
               >
                 <LogOut className="size-5" />
               </button>
@@ -232,7 +231,7 @@ export function HmmExternalNavbar() {
                       className={cn(
                         'hmm-nav-mobile-link block px-2 py-2.5 text-center text-xs font-semibold tracking-[0.12em] text-white/90',
                         isActive && 'hmm-nav-link--active',
-                        !isActive && 'border-white/25!'
+                        !isActive && 'border-white/25!',
                       )}
                     >
                       {page.label}
@@ -255,9 +254,9 @@ export function HmmExternalNavbar() {
                       href={page.href}
                       onClick={() => setMobileOpen(false)}
                       className={cn(
-                        'hmm-nav-mobile-link block px-2 py-2.5 text-center text-xs font-semibold tracking-[0.12em] text-white/90',
+                        'hmm-nav-mobile-link block px-2 py-2.5 text-center text-xs font-semibold tracking-[0.12em] text-[#ffffff]!',
                         isActive && 'hmm-nav-link--active',
-                        !isActive && 'border-white/25!'
+                        !isActive && 'border-white/25!',
                       )}
                     >
                       {page.label}

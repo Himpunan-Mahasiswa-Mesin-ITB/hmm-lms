@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { draftMode } from 'next/headers';
 import Image from 'next/image';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { getPayload } from 'payload';
 import { cache } from 'react';
 
@@ -13,7 +14,6 @@ import RichText from '~/payload/components/RichText';
 import { generateMeta } from '~/payload/utilities/generateMeta';
 
 import PageClient from './page.client';
-import { redirect } from 'next/navigation';
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise });
@@ -30,7 +30,12 @@ export async function generateStaticParams() {
     select: { slug: true },
   });
 
-  return events.docs.filter((doc): doc is typeof doc & { slug: string } => typeof doc.slug === "string" && doc.slug.length > 0).map(({ slug }) => ({ slug }));
+  return events.docs
+    .filter(
+      (doc): doc is typeof doc & { slug: string } =>
+        typeof doc.slug === 'string' && doc.slug.length > 0,
+    )
+    .map(({ slug }) => ({ slug }));
 }
 
 type Args = {
@@ -51,8 +56,8 @@ export default async function Event({ params: paramsPromise }: Args) {
 
   const authors = Array.isArray(event.authors)
     ? event.authors
-      .map((a) => (typeof a === 'object' ? a : null))
-      .filter((a): a is NonNullable<typeof a> => a !== null)
+        .map((a) => (typeof a === 'object' ? a : null))
+        .filter((a): a is NonNullable<typeof a> => a !== null)
     : [];
 
   const featuredImageUrl =
@@ -146,16 +151,13 @@ export default async function Event({ params: paramsPromise }: Args) {
               )}
 
               {event.excerpt && (
-                <p className="hmm-type-lede mb-8 max-w-none text-white/80">
-                  {event.excerpt}
-                </p>
+                <p className="hmm-type-lede mb-8 max-w-none text-white/80">{event.excerpt}</p>
               )}
 
-              <RichText data={event.content} />
+              <RichText data={event.content} enableProse={true} />
             </div>
           </section>
         </article>
-
       </main>
     </>
   );
@@ -175,9 +177,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
 
   return {
     ...meta,
-    openGraph: meta.openGraph
-      ? { ...meta.openGraph, title }
-      : meta.openGraph,
+    openGraph: meta.openGraph ? { ...meta.openGraph, title } : meta.openGraph,
     title: { absolute: title },
   };
 }

@@ -6,17 +6,18 @@ import {
   getActiveOrganogram,
   getActiveMisi,
 } from '~/lib/external-content';
+import type { Media } from '~/payload-types';
 
 import { ExternalLogoMeaningSection } from '../external-logo-meaning-section';
 import { ExternalMisiSection } from '../external-misi-section';
 import { ExternalOrganogramSection } from '../external-organogram-section';
 import { ExternalVisiSection } from '../external-visi-section';
 
-function resolveMediaUrl(media: any): string | null {
+function resolveMediaUrl(media: Media | string | number | null | undefined): string | null {
   if (!media) return null;
   if (typeof media === 'string') return media;
+  if (typeof media === 'number') return media.toString();
   if (media.url) return media.url;
-  if (media.sizes?.url) return media.sizes.url;
   return null;
 }
 
@@ -110,8 +111,7 @@ export default async function ExternalAboutPage() {
   );
 }
 
-
 export const metadata = {
-  title: "About",
-  description: "Get to know all about HMM ITB",
+  title: 'About',
+  description: 'Get to know all about HMM ITB',
 };
