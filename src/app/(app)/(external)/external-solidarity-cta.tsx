@@ -1,6 +1,6 @@
-import Link from "next/link";
+import Link from 'next/link';
 
-import { getActiveContact } from "~/lib/external-content";
+import { getActiveContact } from '~/lib/external-content';
 
 async function getExternalContact() {
   try {
@@ -15,10 +15,10 @@ async function getExternalContact() {
 export async function ExternalSolidarityCta() {
   const contact = await getExternalContact();
 
-  const email = contact?.email || "bccipionirberkarya@gmail.com";
-  const lineUrl = contact?.lineUrl || "";
-  const instagramUrl = contact?.instagramUrl || "";
-  const tiktokUrl = contact?.tiktokUrl || "";
+  const email = contact?.email || 'bccipionirberkarya@gmail.com';
+  const lineUrl = contact?.lineUrl || '';
+  const instagramUrl = contact?.instagramUrl || '';
+  const tiktokUrl = contact?.tiktokUrl || '';
 
   const mailtoHref = `mailto:${email}`;
   const showLine = lineUrl.length > 0;
@@ -28,17 +28,17 @@ export async function ExternalSolidarityCta() {
   return (
     <div className="mt-8 flex w-full max-w-3xl flex-col gap-4 sm:mt-10 sm:gap-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-        <a
-          href="#pillars"
+        <Link
+          href="/achievements"
           className="hmm-btn-cta hmm-btn-cta--primary min-h-11 w-full sm:min-h-0 sm:w-auto"
         >
           Lihat karya mahasiswa
-        </a>
+        </Link>
         <Link
-          href="/event"
+          href="/news"
           className="hmm-btn-cta hmm-btn-cta--secondary min-h-11 w-full sm:min-h-0 sm:w-auto"
         >
-          Eksplor kegiatan
+          Berita Terkini
         </Link>
         <a
           href={mailtoHref}

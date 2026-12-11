@@ -120,12 +120,6 @@ export default async function ExternalLandingPage() {
           </p>
 
           <div className="mt-8 flex max-w-2xl flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-stretch sm:gap-3">
-            <a
-              href="#editorial"
-              className="hmm-btn-cta hmm-btn-cta--primary min-h-11 w-full sm:min-h-0 sm:w-auto sm:min-w-[12rem]"
-            >
-              Sorotan visual
-            </a>
             <div className="flex min-h-11 w-full items-stretch gap-3 sm:min-h-0 sm:w-auto sm:min-w-[12rem]">
               <div className="hmm-tiga-pilar-stripes hmm-tiga-pilar-stripes--sm shrink-0">
                 <span className="hmm-tiga-pilar-stripes__bar" />
@@ -142,10 +136,6 @@ export default async function ExternalLandingPage() {
           </div>
 
           <div className="mt-8 flex w-full max-w-md flex-col gap-4 self-stretch sm:mt-9 sm:max-w-none sm:self-auto">
-            <div className="flex gap-1.5" aria-hidden>
-              <span className="h-1 w-20 bg-[var(--color-hmm-yellow)]" />
-              <span className="h-1 w-16 bg-[var(--color-hmm-maroon)]" />
-            </div>
             <div className="pointer-events-none text-left sm:ml-0 sm:text-right">
               <p className="hmm-sans text-[0.6rem] font-bold tracking-[0.2em] text-white/55">
                 KABINET
